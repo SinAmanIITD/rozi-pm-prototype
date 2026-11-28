@@ -47,11 +47,12 @@ a{color:var(--accent-ink)}
   display:flex; align-items:center; justify-content:space-between; gap:12px;
   padding:16px 0 10px; border-bottom:1px solid var(--border);}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);}
+.topbar-inner{padding:0; margin:0 auto; max-width:980px; width:100%; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;}
 .brand{display:flex; align-items:center; gap:8px; font-weight:700; font-size:1.05rem;}
 .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);}
-.tabs{display:flex; gap:6px; background:var(--surface-2); padding:4px; border-radius:999px; border:1px solid var(--border);}
-.tab-btn{appearance:none; border:none; background:transparent; color:var(--ink-muted); font-size:.82rem; font-weight:600;
-  padding:7px 13px; border-radius:999px; cursor:pointer; transition:.15s;}
+.tabs{display:flex; gap:4px; background:var(--surface-2); padding:4px; border-radius:999px; border:1px solid var(--border); flex-wrap:nowrap; max-width:100%; overflow-x:auto;}
+.tab-btn{appearance:none; border:none; background:transparent; color:var(--ink-muted); font-size:.78rem; font-weight:600;
+  padding:7px 11px; border-radius:999px; cursor:pointer; transition:.15s; white-space:nowrap;}
 .tab-btn[aria-selected="true"]{background:var(--accent); color:#2A1403; }
 main{max-width:980px; margin:0 auto; padding-bottom:48px;}
 
@@ -155,21 +156,32 @@ ul.tight li{margin-bottom:4px;}
 .citelist{font-size:.74rem; color:var(--ink-muted); line-height:1.8; margin-top:6px;}
 .citelist a{color:var(--chip-data);}
 .leftout{background:var(--surface-2); border-left:3px solid var(--accent); border-radius:0 12px 12px 0; padding:10px 14px; font-size:.84rem; margin-top:4px;}
+.bottomline{background:var(--teal-soft); border-left:3px solid var(--teal); border-radius:0 12px 12px 0; padding:9px 14px; font-size:.83rem; margin-top:8px; line-height:1.5;}
+.bottomline b{color:var(--teal);}
+.tldr{background:var(--accent-soft); border:1.5px solid var(--accent); border-radius:16px; padding:15px 18px; margin:16px 0 16px;}
+.tldr .label{font-size:.66rem; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:var(--accent-ink); margin-bottom:5px;}
+.tldr p{font-size:.95rem; line-height:1.55; color:var(--ink); margin:0; max-width:72ch;}
+.glance{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:6px;}
+.glance .g{background:var(--surface-2); border:1px solid var(--border); border-radius:14px; padding:10px 11px; min-width:0;}
+.glance .g .k{font-size:.6rem; font-weight:700; text-transform:uppercase; letter-spacing:.03em; color:var(--ink-muted);}
+.glance .g .v{font-size:.84rem; font-weight:700; margin-top:3px; line-height:1.32;}
+@media (max-width:560px){ .statgrid{grid-template-columns:1fr;} .glance{grid-template-columns:repeat(2,1fr);} table.comp{font-size:.74rem;} }
 </style>
 
-<div class="topbar"><main style="padding:0; margin:0; max-width:980px; width:100%; display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 auto;">
+<div class="topbar"><div class="topbar-inner">
   <div class="brand"><span class="dot"></span>Rozi</div>
   <div class="tabs" role="tablist">
     <button class="tab-btn" id="tabbtn-proto" role="tab" aria-selected="true" onclick="showTab('proto')">Prototype</button>
     <button class="tab-btn" id="tabbtn-case" role="tab" aria-selected="false" onclick="showTab('case')">Business case</button>
+    <button class="tab-btn" id="tabbtn-faq" role="tab" aria-selected="false" onclick="showTab('faq')">Hard Qs</button>
   </div>
-</main></div>
+</div></div>
 
 <main>
 
 <!-- ===================== PROTOTYPE TAB ===================== -->
 <div id="tab-proto" class="proto-wrap">
-  <div class="proto-caption"><b>Rozi</b> — earned-wage access, micro-insurance and auto-savings for India's gig &amp; platform workers, built on earnings verified directly from the apps they work on. Tap through the flow below.</div>
+  <div class="proto-caption"><b>Rozi</b> — earned-wage access, micro-insurance and auto-savings for India's gig &amp; platform workers, built on earnings verified directly from the apps they work on. Tap through the flow below, then see <b>Business case</b> for the full reasoning and <b>Hard Qs</b> for the objections I expect to get asked.</div>
 
   <div class="phone">
     <div class="screen-area">
@@ -349,22 +361,35 @@ ul.tight li{margin-bottom:4px;}
     </div>
   </div>
 
+  <div class="tldr"><div class="label">In one line</div>
+    <p>Rozi gives India's gig and platform workers instant, earnings-backed access to wages they've already made &mdash; something Refyne, Jify and every bureau-score lending app structurally cannot do, because they're all built on employer payroll or a credit history gig workers don't have.</p>
+  </div>
+  <div class="glance">
+    <div class="g"><div class="k">The evidence</div><div class="v">~1 in 3 riders who borrow miss a repayment <span class="tag tag-data" style="font-size:.56rem;">data</span></div></div>
+    <div class="g"><div class="k">The market</div><div class="v">~12M workers today &rarr; 23.5M by FY30 <span class="tag tag-data" style="font-size:.56rem;">data</span></div></div>
+    <div class="g"><div class="k">Unit economics</div><div class="v">Rs.150 CAC &middot; ~4mo payback <span class="tag tag-assume" style="font-size:.56rem;">assume</span></div></div>
+    <div class="g"><div class="k">North star</div><div class="v">Income-Smoothed Workers / month</div></div>
+  </div>
+
   <section class="sec">
     <div class="num">01</div><h2>Product-market fit</h2>
     <p><b>User:</b> food-delivery riders (Swiggy, Zomato), ride-hail drivers (Uber, Ola, Rapido) and task workers (Urban Company) — paid per trip or per order, usually weekly, often across two or three apps at once.</p>
     <p><b>Problem:</b> their income is real and verifiable, but it isn't a payslip, so banks and NBFCs treat them as "no income proof." When a bike repair or a hospital bill lands before payout day, the only options are a platform's own capped advance, instant-loan apps charging 30–60% effective APR, or a moneylender.</p>
-    <p><b>Why now:</b> India's gig workforce is projected to grow from 7.7M (2020–21) to 23.5M by 2029–30, reaching 4.1% of the total workforce, up from 1.5% today <span class="tag tag-data">data</span> — NITI Aayog, "India's Booming Gig and Platform Economy," 2022. UPI has made per-trip settlement data machine-readable in near real time, which is the infrastructure earned-wage access needs for workers without payroll <span class="tag tag-assume">assumption</span>. Platforms themselves have launched stop-gap instant-payout and accident-insurance features — a signal that income volatility and lack of a safety net are live rider complaints, though each fix is siloed to one app <span class="tag tag-assume">assumption</span>, based on observed platform behaviour.</p>
+    <p><b>Evidence the problem is real:</b> India's Economic Survey 2025-26 reports the gig workforce grew 55% since 2021 to ~12M workers, with ~40% earning below ₹15,000/month, and explicitly flags "thin-file" credit histories as a structural barrier to formal finance for this group <span class="tag tag-data">data</span> — the government's own diagnosis of the exact gap Rozi targets. A 2024 IDInsight field study of two-wheeler delivery drivers found average earnings of ~₹170/hour before expenses fall to ~₹75/hour for workers stuck with non-peak slots, and that close to a third of drivers who borrowed money missed at least one repayment <span class="tag tag-data">data</span> — concrete proof that workers are already borrowing against unpredictable future earnings and struggling to repay, exactly the failure mode Rozi's capped, auto-deducted advances are designed to prevent.</p>
+    <p><b>Why now:</b> NITI Aayog projects the gig workforce will keep growing to 23.5M by 2029–30, reaching 4.1% of the total workforce, up from 1.5% in 2020-21 <span class="tag tag-data">data</span> — "India's Booming Gig and Platform Economy," 2022. UPI has made per-trip settlement data machine-readable in near real time, which is the infrastructure earned-wage access needs for workers without payroll <span class="tag tag-assume">assumption</span>. Platforms themselves have launched stop-gap instant-payout and accident-insurance features — a signal that volatility and safety-net gaps are live complaints, though each fix is siloed to one app <span class="tag tag-assume">assumption</span>.</p>
+    <div class="bottomline"><b>Bottom line:</b> this isn't a hypothetical problem — it's in the government's own Economic Survey, and riders are already borrowing informally and defaulting. Rozi's earnings-based underwriting and auto-deducted repayment are built to fix exactly the failure IDInsight documented.</div>
   </section>
 
   <section class="sec">
     <div class="num">02</div><h2>Market study and sizing</h2>
     <div class="statgrid">
-      <div class="stat"><div class="label">TAM</div><div class="value">~₹350 Cr</div><div class="muted" style="font-size:.72rem;">23.5M workers <span class="tag tag-data">data</span> × ₹1,500 ARPU <span class="tag tag-assume">assumption</span></div></div>
-      <div class="stat"><div class="label">SAM</div><div class="value">~₹195 Cr</div><div class="muted" style="font-size:.72rem;">~13M workers on top-5 platforms, 20 metros <span class="tag tag-assume">assumption</span></div></div>
+      <div class="stat"><div class="label">TAM today &rarr; FY30</div><div class="value">~₹180 Cr &rarr; ~₹350 Cr</div><div class="muted" style="font-size:.72rem;">12M workers now <span class="tag tag-data">data</span> &rarr; 23.5M by FY30 <span class="tag tag-data">data</span> × ₹1,500 ARPU <span class="tag tag-assume">assumption</span></div></div>
+      <div class="stat"><div class="label">SAM</div><div class="value">~₹99 Cr &rarr; ~₹195 Cr</div><div class="muted" style="font-size:.72rem;">~55% on top-5 platforms, 20 metros <span class="tag tag-assume">assumption</span></div></div>
       <div class="stat"><div class="label">SOM (yr 3)</div><div class="value">~₹37.5 Cr</div><div class="muted" style="font-size:.72rem;">250K users, 6 metros, 2% of SAM <span class="tag tag-assume">assumption</span></div></div>
     </div>
-    <p><b>Method:</b> ARPU of ₹1,500/yr is anchored to Refyne's disclosed fee of ~₹6 per earned-wage transaction at ~8–10 transactions/user/year <span class="tag tag-data">data</span>, plus an insurance-commission uplift <span class="tag tag-assume">assumption</span>. TAM = 23.5M projected workers by FY30 <span class="tag tag-data">data</span> × ARPU. SAM narrows to workers on Swiggy/Zomato/Uber/Ola/Urban Company in the top 20 cities with bank/UPI access (~55% of the workforce, judgment). SOM assumes a 3-year beachhead in 6 metros reaching 250,000 active users, in line with typical year-3 penetration for fintech apps at this stage <span class="tag tag-assume">assumption</span>.</p>
+    <p><b>Method:</b> ARPU of ₹1,500/yr is anchored to Refyne's disclosed fee of ~₹6 per earned-wage transaction at ~8–10 transactions/user/year <span class="tag tag-data">data</span>, plus an insurance-commission uplift <span class="tag tag-assume">assumption</span>. TAM today uses the Economic Survey 2025-26's ~12M current gig workforce <span class="tag tag-data">data</span>; TAM by FY30 uses NITI Aayog's 23.5M projection <span class="tag tag-data">data</span> — nearly a 2x market expansion in five years is the growth opportunity. SAM narrows to workers on Swiggy/Zomato/Uber/Ola/Urban Company in the top 20 cities with bank/UPI access (~55% of the workforce <span class="tag tag-assume">assumption</span>). SOM assumes a 3-year beachhead in 6 metros reaching 250,000 active users, in line with typical year-3 penetration for fintech apps at this stage <span class="tag tag-assume">assumption</span>.</p>
     <p><b>Key trend:</b> the RBI's Account Aggregator framework makes consented, cross-platform income-data sharing legal and standardised <span class="tag tag-data">data</span> — the regulatory rail this product depends on didn't fully exist five years ago.</p>
+    <div class="bottomline"><b>Bottom line:</b> the addressable market roughly doubles by FY30 on workforce growth alone, before any share gain — this is a market that's growing into the product, not one Rozi has to force open.</div>
   </section>
 
   <section class="sec">
@@ -377,6 +402,7 @@ ul.tight li{margin-bottom:4px;}
       <tr><td>Moneylenders / chit funds</td><td>Fastest, no paperwork</td><td>Predatory rates, zero data trail, no consumer protection</td></tr>
     </table></div>
     <p><b>Differentiation:</b> Rozi is platform-agnostic — it aggregates earnings across every app a worker uses via Account Aggregator consent, so the Gig Score and advance limit follow the person, not the platform. Underwriting on transaction-level earnings is a better risk signal than a thin-file bureau score <span class="tag tag-assume">assumption</span>, and repayment is pro-rata and automatic from the next verified payout rather than a lump sum.</p>
+    <div class="bottomline"><b>Bottom line:</b> every direct competitor is excluded from gig workers by its own underwriting model (payroll or bureau score) — this isn't a feature gap Refyne could close with a sprint, it's a structural one.</div>
   </section>
 
   <section class="sec">
@@ -388,12 +414,14 @@ ul.tight li{margin-bottom:4px;}
       <li><b>Phase 3:</b> B2B2C — charge platforms a per-active-worker fee to white-label Rozi as their financial-wellness layer, offsetting their own support and churn costs.</li>
     </ul>
     <p><b>Unit economics</b> <span class="tag tag-assume">assumption</span> — all modelled, year-2 steady state: CAC ₹150 (field + referral led), ARPU ₹1,500/yr, gross margin ~55% after credit-loss provisioning, payback ~4 months. Flat fees (not interest) cap downside if a user over-borrows, and keep Rozi's cost transparently below the 30%+ APR of loan-app alternatives.</p>
+    <div class="bottomline"><b>Bottom line:</b> fee income alone pays back CAC in ~4 months at modelled volumes — insurance and the B2B2C layer are upside on top of an already-viable core loop, not required to make the unit economics work.</div>
   </section>
 
   <section class="sec">
     <div class="num">05</div><h2>Design choices</h2>
     <p>Mobile-first, one-thumb: riders use the app between deliveries, often while parked — advance request is 2 taps, fee shown on the slider with no fine print, because this segment has specifically been burned by predatory loan apps and transparency is the trust-builder, not just an ethics line.</p>
     <p>The home screen leads with the earnings-volatility chart, not a generic wallet balance, because the user's anxiety is "will I have enough this week," not "what's my balance." Gig Score is a visible, gamified trust mechanic that substitutes for a CIBIL history gig workers rarely have.</p>
+    <p><b>Feature priority</b> follows urgency, not feature count: advance (today's cash gap) ranks above insurance (downside protection) which ranks above savings (discretionary upside) which ranks above Gig Score (a retention mechanic, not a need) — each layer is built only once the one above it is working, not shipped in parallel.</p>
     <div class="leftout"><b>Deliberately left out of v1:</b> investing/wealth products — the binding constraint here is cash-flow volatility, not asset allocation, and adding one now would dilute the trust story. Also left out: UPI payments/QR — Rozi isn't trying to replace the payment app the worker already uses to spend.</div>
   </section>
 
@@ -402,12 +430,14 @@ ul.tight li{margin-bottom:4px;}
     <p><b>First 1,000 users:</b> on-ground sign-up camps at restaurant/dark-store pickup hubs in one city (Bengaluru), where riders already queue with high dwell time <span class="tag tag-assume">assumption</span>, plus direct tie-ups with 2–3 rider/driver WhatsApp associations. A per-referral cash bonus, paid after the referred rider completes one advance, propagates inside tight-knit rider WhatsApp groups — a channel this segment already trusts more than ads.</p>
     <p><b>Channels:</b> field activation and WhatsApp onboarding first (low CAC, high trust); paid acquisition only from Phase 2, once repayment and retention data validate the underwriting.</p>
     <p><b>Assumptions</b> <span class="tag tag-assume">assumption</span>: Phase-1 CAC ₹80–120 (mostly field/ops cost); Month-1 activation ≥40%; Month-6 retention ≥35%, benchmarked loosely against EWA/neobank cohorts for daily-earning users — no public benchmark found for this exact segment.</p>
+    <div class="bottomline"><b>Bottom line:</b> the first 1,000 users come from presence, not paid media — field ops and referral trust are cheaper and more credible than ads for a segment ads have already burned.</div>
   </section>
 
   <section class="sec">
     <div class="num">07</div><h2>Regulatory and risk</h2>
     <p>Lending runs through an RBI-regulated NBFC partner from day one. Under the RBI (Digital Lending) Directions, 2025 and the NBFC Credit Facilities Directions, 2025, any risk-sharing with a loan-service provider must be a disclosed, capped Default Loss Guarantee <span class="tag tag-data">data</span> — so the flat-fee model has to be structured around this at launch, not retrofitted. Earnings data is pulled via the RBI Account Aggregator framework (consented, revocable), never screen-scraped <span class="tag tag-data">data</span>. Data handling follows the Digital Personal Data Protection Act, 2023 — minimal collection, explicit consent, clear deletion. Insurance is distributed via an IRDAI-licensed partner; Rozi acts as a corporate agent, not an underwriter.</p>
-    <p><b>Key risks:</b> over-leverage (capped at ≤25% of trailing 4-week earnings, cooling-off after 3 consecutive advances); platform dependency (mitigated by building on the regulator-sanctioned Account Aggregator rail, not platform APIs that a single company could restrict); NBFC-partner concentration (mitigate with a second NBFC partner by year 2).</p>
+    <p><b>Key risks:</b> over-leverage — IDInsight found ~1 in 3 borrowing riders already miss a repayment <span class="tag tag-data">data</span>, so Rozi caps advances at ≤25% of trailing 4-week earnings with a cooling-off period after 3 consecutive advances; platform dependency (mitigated by building on the regulator-sanctioned Account Aggregator rail, not platform APIs that a single company could restrict); NBFC-partner concentration (mitigate with a second NBFC partner by year 2).</p>
+    <div class="bottomline"><b>Bottom line:</b> every regulatory dependency (NBFC, AA, IRDAI) is a 2025-era, RBI/IRDAI-sanctioned rail — this is buildable within current law, not a bet on a rule that doesn't exist yet.</div>
   </section>
 
   <section class="sec">
@@ -415,25 +445,56 @@ ul.tight li{margin-bottom:4px;}
     <p><b>North star:</b> "Income-Smoothed Workers" — active users per month who take at least one financial action (advance, insurance renewal, savings deposit) and show falling cash-flow stress over 90 days. This ties growth to the actual problem, not raw transaction volume.</p>
     <p><b>Supporting KPIs:</b> activation (first action within 7 days), on-time repayment rate, insurance attach rate, Gig Score tier progression, CAC payback, 90-day retention.</p>
     <p><b>Working, in practice:</b> repayment-on-time stays &gt;95% even as limits grow (underwriting holds up, not just growth); insurance attach rate &gt;20% within two quarters (validates the bundle); rider cohort interviews show reduced reliance on informal lenders.</p>
+    <div class="bottomline"><b>Bottom line:</b> if repayment-on-time ever drops below ~95% as limits rise, that's the signal to freeze limit growth before it's a loss-rate problem — the metric is a brake, not just a scoreboard.</div>
   </section>
 
   <p class="citelist">
-    Sources: NITI Aayog, <a href="https://www.niti.gov.in/sites/default/files/2022-06/Policy_Brief_India's_Booming_Gig_and_Platform_Economy_27062022.pdf" target="_blank" rel="noopener">"India's Booming Gig and Platform Economy"</a> (2022) · Refyne fee model, reported by Business Insider India &amp; TechCrunch coverage of Refyne's Series B · RBI, Digital Lending Directions 2025 and NBFC (Credit Facilities) Directions 2025, rbi.org.in. All other figures (TAM/SAM/SOM arithmetic, unit economics, CAC/retention targets) are my own modelled assumptions, flagged above, not third-party data.
+    Sources: Economic Survey 2025-26, Government of India (gig workforce size, earnings, thin-file credit access) · IDInsight, two-wheeler delivery driver field study (2024) · NITI Aayog, <a href="https://www.niti.gov.in/sites/default/files/2022-06/Policy_Brief_India's_Booming_Gig_and_Platform_Economy_27062022.pdf" target="_blank" rel="noopener">"India's Booming Gig and Platform Economy"</a> (2022) · Refyne fee model, reported by Business Insider India &amp; TechCrunch coverage of Refyne's Series B · RBI, Digital Lending Directions 2025 and NBFC (Credit Facilities) Directions 2025, rbi.org.in. All other figures (TAM/SAM/SOM arithmetic, unit economics, CAC/retention targets) are my own modelled assumptions, flagged above, not third-party data.
   </p>
+</article>
+
+<!-- ===================== HARD QUESTIONS TAB ===================== -->
+<article class="case" id="tab-faq" hidden>
+  <div class="case-head">
+    <div class="kicker">Anticipated follow-ups</div>
+    <h1>Hard questions, answered up front</h1>
+    <p>The brief says relevant questions get asked in later rounds. Here are the ones I'd ask myself, answered before anyone has to ask them.</p>
+  </div>
+
+  <section class="sec">
+    <div class="num">Q1</div><h2>Why wouldn't Swiggy or Uber just build this themselves?</h2>
+    <p>Weak incentive and the wrong core competency. A Swiggy-built version would never count a rider's Uber earnings — undermining the one thing that makes this valuable to a multi-app worker. And running an NBFC relationship, IRDAI-distributed insurance and credit risk is far from a logistics marketplace's core skill. Gig platforms have existed in India for close to a decade without building a serious credit/insurance product beyond a basic in-app advance — that's revealed preference, not an oversight.</p>
+  </section>
+  <section class="sec">
+    <div class="num">Q2</div><h2>How do you stop someone inflating earnings to get a bigger advance?</h2>
+    <p>Earnings come from the RBI Account Aggregator framework — pulled from the worker's bank-side settlement records, not typed into a form or scraped from a platform app. There's no field to inflate; the data source is the same one a bank would use to underwrite a loan.</p>
+  </section>
+  <section class="sec">
+    <div class="num">Q3</div><h2>What stops someone from maxing an advance and walking away?</h2>
+    <p>Repayment is deducted at the earnings-aggregation step, before cash reaches the worker — not something a worker can skip by switching apps. The 25%-of-trailing-earnings cap also keeps per-user exposure small, and the NBFC partner's Default Loss Guarantee (within RBI's 2025 cap) absorbs the residual loss the model expects.</p>
+  </section>
+  <section class="sec">
+    <div class="num">Q4</div><h2>Why partner with an NBFC instead of getting your own lending licence?</h2>
+    <p>An NBFC licence needs 12–18 months and a net-owned-fund commitment that's premature before product-market fit is proven. Partnering lets Rozi test underwriting and demand fast; applying for its own NBFC licence becomes a Phase-3 decision once volume justifies locking up that capital.</p>
+  </section>
+  <section class="sec">
+    <div class="num">Q5</div><h2>Won't Refyne just add gig-worker support eventually?</h2>
+    <p>Possibly — but their entire motion is B2B: selling into employer HR and payroll teams. Direct-to-worker acquisition (WhatsApp groups, on-ground camps, rider trust) is a different go-to-market muscle they haven't built. The defensibility here is the trust-based GTM and the cross-platform Gig Score data, not a patent.</p>
+  </section>
+  <section class="sec">
+    <div class="num">Q6</div><h2>Isn't this just profiting from workers' cash-flow distress?</h2>
+    <p>That risk is exactly why the fee is flat, not interest — there's no incentive to extend indebtedness — and why a cooling-off period kicks in after 3 consecutive advances. Insurance and savings are built as separate revenue lines precisely so the business isn't solely dependent on monetising stress.</p>
+  </section>
 </article>
 
 </main>
 
 <script>
 function showTab(t){
-  const proto = document.getElementById('tab-proto');
-  const kase = document.getElementById('tab-case');
-  const bp = document.getElementById('tabbtn-proto');
-  const bc = document.getElementById('tabbtn-case');
-  proto.hidden = t !== 'proto';
-  kase.hidden = t !== 'case';
-  bp.setAttribute('aria-selected', t === 'proto');
-  bc.setAttribute('aria-selected', t === 'case');
+  ['proto','case','faq'].forEach(name => {
+    document.getElementById('tab-' + name).hidden = (t !== name);
+    document.getElementById('tabbtn-' + name).setAttribute('aria-selected', t === name);
+  });
   window.scrollTo(0,0);
 }
 let current = 's-onboard';

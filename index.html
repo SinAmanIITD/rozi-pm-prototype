@@ -166,22 +166,114 @@ ul.tight li{margin-bottom:4px;}
 .glance .g .k{font-size:.6rem; font-weight:700; text-transform:uppercase; letter-spacing:.03em; color:var(--ink-muted);}
 .glance .g .v{font-size:.84rem; font-weight:700; margin-top:3px; line-height:1.32;}
 @media (max-width:560px){ .statgrid{grid-template-columns:1fr;} .glance{grid-template-columns:repeat(2,1fr);} table.comp{font-size:.74rem;} }
+
+/* ---- theme toggle ---- */
+.theme-btn{appearance:none; border:1px solid var(--border); background:var(--surface-2); color:var(--ink-muted);
+  width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; flex:none;}
+.theme-btn svg{width:16px; height:16px;}
+.theme-btn:active{transform:scale(.92);}
+
+/* ---- tactile feedback ---- */
+.btn:active, .qa:active, .navbtn:active, .plan-card:active, .side-cta:active{transform:scale(.97);}
+.btn, .qa, .navbtn, .plan-card, .side-cta{transition:transform .12s ease, background .15s, border-color .15s;}
+
+/* ---- desktop layout: phone + sticky side panels ---- */
+@media (min-width:980px){
+  .proto-wrap{display:grid; grid-template-columns:1fr 380px 1fr; align-items:start; gap:28px; padding-top:30px;}
+  .proto-caption{grid-column:1; justify-self:end; text-align:left; max-width:230px; position:sticky; top:92px; margin:0;}
+  .phone{grid-column:2;}
+  .proto-side{grid-column:3; justify-self:start;}
+}
+.proto-side{display:none;}
+@media (min-width:980px){ .proto-side{display:flex; flex-direction:column; gap:10px; max-width:230px; width:100%; position:sticky; top:92px;} }
+.proto-side .g{background:var(--surface-2); border:1px solid var(--border); border-radius:14px; padding:10px 12px;}
+.proto-side .g .k{font-size:.6rem; font-weight:700; text-transform:uppercase; letter-spacing:.03em; color:var(--ink-muted);}
+.proto-side .g .v{font-size:.82rem; font-weight:700; margin-top:3px; line-height:1.3;}
+.side-cta{display:block; text-align:center; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:9px 10px;
+  font-size:.78rem; font-weight:700; color:var(--ink); cursor:pointer; text-decoration:none; font-family:inherit;}
+.side-cta.primary{background:var(--accent); color:#2A1403; border-color:var(--accent);}
+
+/* ---- count-up pulse on numbers ---- */
+.pulse-ok{animation:pulsenum .4s ease;}
+@keyframes pulsenum{0%{opacity:.4; transform:translateY(2px)} 100%{opacity:1; transform:translateY(0)}}
+
+/* ---- success celebration ring ---- */
+.check-circle{position:relative;}
+.check-circle::after{content:""; position:absolute; inset:-8px; border-radius:50%; border:2px solid var(--teal); opacity:0;
+  animation:ringpop .7s ease-out .05s;}
+@keyframes ringpop{0%{transform:scale(.7); opacity:.8;} 100%{transform:scale(1.5); opacity:0;}}
+
+/* ---- history & refer screens ---- */
+.txn{display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--border);}
+.txn:last-child{border-bottom:none;}
+.txn-icon{width:34px; height:34px; border-radius:10px; display:flex; align-items:center; justify-content:center; flex:none;}
+.txn-icon svg{width:16px; height:16px;}
+.txn-body{flex:1; min-width:0;}
+.txn-body .t1{font-size:.82rem; font-weight:700;}
+.txn-body .t2{font-size:.68rem; color:var(--ink-muted); margin-top:1px;}
+.txn-amt{font-size:.82rem; font-weight:700; text-align:right; white-space:nowrap;}
+.refer-card{background:linear-gradient(135deg, var(--accent-soft), var(--surface-2)); border:1.5px dashed var(--accent); border-radius:16px; padding:16px; text-align:center;}
+.refer-code{font-family:'Space Grotesk',monospace; font-size:1.1rem; font-weight:700; letter-spacing:.08em; background:var(--surface); border-radius:10px; padding:8px 12px; margin:10px 0; display:inline-block;}
+.copy-btn{background:none; border:1px solid var(--border); border-radius:8px; padding:3px 8px; font-size:.65rem; font-weight:700; cursor:pointer; color:var(--ink); margin-left:6px;}
+
+/* ---- how it works diagram ---- */
+.diagram-wrap{background:var(--surface-2); border:1px solid var(--border); border-radius:18px; padding:14px; margin:18px 0;}
+.diagram-wrap svg{width:100%; height:auto; display:block;}
+.node-label{font-size:.68rem; font-weight:700;}
+.node-sub{font-size:.52rem; font-weight:600;}
+.arrow-label{font-size:.5rem; font-weight:700;}
+.legend-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:16px;}
+@media (max-width:620px){ .legend-grid{grid-template-columns:1fr;} }
+.legend-item{background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:11px 13px;}
+.legend-item .lt{font-size:.78rem; font-weight:700; margin-bottom:3px;}
+.legend-item .ld{font-size:.76rem; color:var(--ink-muted); line-height:1.5;}
+
+/* ---- quadrant chart ---- */
+.quad-wrap{background:var(--surface-2); border:1px solid var(--border); border-radius:16px; padding:14px; margin:12px 0;}
+.quad-wrap svg{width:100%; height:auto; display:block;}
+
+/* ---- calculator ---- */
+.calc{background:var(--surface-2); border:1px solid var(--border); border-radius:16px; padding:16px; margin:12px 0;}
+.calc-row{margin-bottom:14px;}
+.calc-row:last-of-type{margin-bottom:0;}
+.calc-label{display:flex; justify-content:space-between; font-size:.78rem; font-weight:700; margin-bottom:6px;}
+.calc-label span:last-child{color:var(--accent-ink); font-variant-numeric:tabular-nums;}
+.calc-out{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:14px; padding-top:14px; border-top:1px dashed var(--border);}
+.calc-out .o{text-align:center;}
+.calc-out .o .k{font-size:.6rem; color:var(--ink-muted); font-weight:700; text-transform:uppercase; letter-spacing:.02em;}
+.calc-out .o .v{font-size:1.05rem; font-weight:700; margin-top:2px; color:var(--ink); font-variant-numeric:tabular-nums;}
+@media (max-width:560px){ .calc-out{grid-template-columns:1fr; gap:10px;} }
+
+/* ---- roadmap timeline ---- */
+.timeline{display:flex; gap:0; margin:16px 0; position:relative;}
+.tl-step{flex:1; position:relative; padding:0 10px 0 0;}
+.tl-step:last-child{padding-right:0;}
+.tl-dot{width:12px; height:12px; border-radius:50%; background:var(--accent); border:2px solid var(--surface); box-shadow:0 0 0 2px var(--accent); margin-bottom:8px;}
+.tl-line{position:absolute; top:5px; left:12px; right:-10px; height:2px; background:var(--border);}
+.tl-step:last-child .tl-line{display:none;}
+.tl-step .tlt{font-size:.68rem; font-weight:700; text-transform:uppercase; letter-spacing:.02em; color:var(--accent-ink);}
+.tl-step .tld{font-size:.76rem; color:var(--ink-muted); margin-top:3px; line-height:1.45;}
+@media (max-width:620px){ .timeline{flex-direction:column; gap:16px;} .tl-line{display:none;} }
 </style>
 
 <div class="topbar"><div class="topbar-inner">
   <div class="brand"><span class="dot"></span>Rozi</div>
   <div class="tabs" role="tablist">
     <button class="tab-btn" id="tabbtn-proto" role="tab" aria-selected="true" onclick="showTab('proto')">Prototype</button>
+    <button class="tab-btn" id="tabbtn-how" role="tab" aria-selected="false" onclick="showTab('how')">How it works</button>
     <button class="tab-btn" id="tabbtn-case" role="tab" aria-selected="false" onclick="showTab('case')">Business case</button>
     <button class="tab-btn" id="tabbtn-faq" role="tab" aria-selected="false" onclick="showTab('faq')">Hard Qs</button>
   </div>
+  <button class="theme-btn" id="theme-btn" onclick="cycleTheme()" title="Toggle theme" aria-label="Toggle light/dark theme">
+    <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
 </div></div>
 
 <main>
 
 <!-- ===================== PROTOTYPE TAB ===================== -->
 <div id="tab-proto" class="proto-wrap">
-  <div class="proto-caption"><b>Rozi</b> — earned-wage access, micro-insurance and auto-savings for India's gig &amp; platform workers, built on earnings verified directly from the apps they work on. Tap through the flow below, then see <b>Business case</b> for the full reasoning and <b>Hard Qs</b> for the objections I expect to get asked.</div>
+  <div class="proto-caption"><b>Rozi</b> — earned-wage access, micro-insurance and auto-savings for India's gig &amp; platform workers, built on earnings verified directly from the apps they work on. Tap through the flow, then check <b>How it works</b>, <b>Business case</b> and <b>Hard Qs</b> for the reasoning behind it.</div>
 
   <div class="phone">
     <div class="screen-area">
@@ -207,7 +299,7 @@ ul.tight li{margin-bottom:4px;}
           <div class="row" style="margin-bottom:4px;"><div><div class="muted" style="font-size:.72rem;">Good evening</div><h1 style="font-size:1.25rem;">Arjun Yadav</h1></div><span class="pill pill-accent">Gig Score 72</span></div>
 
           <div class="card" style="margin-top:14px;">
-            <div class="row"><span class="muted" style="font-weight:700; color:var(--ink);">This week's earnings</span><span class="tnum" style="font-weight:700;">₹5,480</span></div>
+            <div class="row"><span class="muted" style="font-weight:700; color:var(--ink);">This week's earnings</span><span class="tnum" id="home-earnings" style="font-weight:700;">₹0</span></div>
             <div class="chart-wrap" style="margin-top:14px;">
               <div class="bar" style="height:38%"></div>
               <div class="bar" style="height:62%"></div>
@@ -218,12 +310,12 @@ ul.tight li{margin-bottom:4px;}
               <div class="bar today" style="height:55%"><span>₹810</span></div>
             </div>
             <div class="daylabels"><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div><div>S</div></div>
-            <p class="muted" style="margin-top:10px;">±38% swing week to week — typical for multi-platform riders. Rozi smooths this.</p>
+            <div class="row" style="margin-top:10px;"><p class="muted" style="margin:0;">±38% swing week to week — typical for multi-platform riders.</p><span class="side-cta" style="padding:4px 9px; font-size:.68rem; white-space:nowrap;" onclick="go('s-history')">History &rarr;</span></div>
           </div>
 
           <div class="card" style="margin-top:12px; background:var(--accent-soft); border-color:var(--accent);">
             <div class="row"><span style="font-weight:700; color:var(--accent-ink);">Available advance</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-ink)" stroke-width="2"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" stroke-linejoin="round"/></svg></div>
-            <div class="tnum" style="font-size:1.6rem; font-weight:700; color:var(--accent-ink); margin-top:2px;">₹2,800</div>
+            <div class="tnum" id="home-advance" style="font-size:1.6rem; font-weight:700; color:var(--accent-ink); margin-top:2px;">₹0</div>
             <div class="muted" style="margin-bottom:10px;">≤25% of your trailing 4-week average — flat fee, no compounding interest.</div>
             <button class="btn btn-primary" onclick="go('s-advance')">Get advance</button>
           </div>
@@ -233,6 +325,14 @@ ul.tight li{margin-bottom:4px;}
             <div class="qa" onclick="go('s-save')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12c0-3 2.5-6 7-6 3 0 4 1 5 1 1.5 0 2-1 3-1v6c0 1-1 2-2 2h-1v3H9v-2c-2 0-3-1-4-2l-1 1H2v-3l2-2z"/><circle cx="15" cy="9" r=".6" fill="currentColor"/></svg><span>Save</span></div>
             <div class="qa" onclick="go('s-score')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c1-4 4-6 7-6s6 2 7 6"/></svg><span>Gig Score</span></div>
             <div class="qa" onclick="go('s-onboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4v6h6M20 20v-6h-6"/><path d="M5.5 15a7 7 0 0012.6 2.5M18.5 9A7 7 0 005.9 6.5"/></svg><span>Platforms</span></div>
+          </div>
+
+          <div class="card" style="margin-top:12px; display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer;" onclick="go('s-refer')">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="txn-icon" style="background:var(--teal-soft);"><svg viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><path d="M16 11a4 4 0 10-8 0M4 21v-1a6 6 0 016-6h4a6 6 0 016 6v1"/><circle cx="18" cy="6" r="2"/><path d="M18 11v-2M18 9h0"/></svg></div>
+              <div><div style="font-weight:700; font-size:.82rem;">Invite &amp; earn ₹50</div><div class="muted" style="font-size:.7rem;">Per rider who takes their first advance</div></div>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
           </div>
         </section>
 
@@ -308,8 +408,8 @@ ul.tight li{margin-bottom:4px;}
           </div>
           <div class="card" style="margin-top:12px; text-align:center;">
             <div class="muted">Savings pot</div>
-            <div class="tnum" style="font-size:1.8rem; font-weight:700; margin:4px 0;">₹1,260</div>
-            <div class="muted">Projected in 30 days: <span class="tnum" style="font-weight:700; color:var(--ink);">₹2,040</span></div>
+            <div class="tnum" id="save-pot" style="font-size:1.8rem; font-weight:700; margin:4px 0;">₹0</div>
+            <div class="muted">Projected in 30 days: <span class="tnum" id="save-proj" style="font-weight:700; color:var(--ink);">₹0</span></div>
           </div>
           <p class="muted" style="margin-top:12px;">Held with our partner bank, earns 3.5% p.a. Withdraw anytime, no lock-in.</p>
           <button class="btn btn-ghost" style="margin-top:4px;" onclick="go('s-home')">Back</button>
@@ -321,9 +421,9 @@ ul.tight li{margin-bottom:4px;}
           <div class="ring-wrap">
             <svg width="112" height="112" viewBox="0 0 112 112">
               <circle cx="56" cy="56" r="48" fill="none" stroke="var(--surface-3)" stroke-width="10"/>
-              <circle cx="56" cy="56" r="48" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="84.5"/>
+              <circle id="score-ring" cx="56" cy="56" r="48" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="301.6" style="transition:stroke-dashoffset 1s cubic-bezier(.22,1,.36,1);"/>
             </svg>
-            <div class="ring-center"><div class="tnum" style="font-size:1.6rem; font-weight:700;">72</div><div class="muted" style="font-size:.65rem;">/ 100</div></div>
+            <div class="ring-center"><div class="tnum" id="score-num" style="font-size:1.6rem; font-weight:700;">0</div><div class="muted" style="font-size:.65rem;">/ 100</div></div>
           </div>
           <div class="stack" style="margin-top:18px;">
             <div class="row"><span class="muted">On-time repayments</span><span style="font-weight:700;">96%</span></div>
@@ -337,6 +437,59 @@ ul.tight li{margin-bottom:4px;}
           <button class="btn btn-ghost" style="margin-top:12px;" onclick="go('s-home')">Back</button>
         </section>
 
+        <!-- SCREEN: history -->
+        <section class="screen" id="s-history" hidden>
+          <h1 style="font-size:1.2rem; margin-bottom:4px;">Activity</h1>
+          <p class="muted" style="margin-bottom:10px;">Every advance, premium and deposit, in one ledger.</p>
+          <div class="card" style="padding:4px 14px;">
+            <div class="txn">
+              <div class="txn-icon" style="background:var(--accent-soft);"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-ink)" stroke-width="2"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" stroke-linejoin="round"/></svg></div>
+              <div class="txn-body"><div class="t1">Advance received</div><div class="t2">Today, 6:42 PM</div></div>
+              <div class="txn-amt" style="color:var(--teal);">+₹1,478</div>
+            </div>
+            <div class="txn">
+              <div class="txn-icon" style="background:var(--surface-3);"><svg viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg></div>
+              <div class="txn-body"><div class="t1">Accident cover premium</div><div class="t2">Today, 9:00 AM</div></div>
+              <div class="txn-amt">−₹2</div>
+            </div>
+            <div class="txn">
+              <div class="txn-icon" style="background:var(--teal-soft);"><svg viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><path d="M4 12c0-3 2.5-6 7-6 3 0 4 1 5 1 1.5 0 2-1 3-1v6c0 1-1 2-2 2h-1v3H9v-2c-2 0-3-1-4-2l-1 1H2v-3l2-2z"/></svg></div>
+              <div class="txn-body"><div class="t1">Auto-save round-up</div><div class="t2">Yesterday, 11:20 PM</div></div>
+              <div class="txn-amt" style="color:var(--teal);">+₹38</div>
+            </div>
+            <div class="txn">
+              <div class="txn-icon" style="background:var(--surface-3);"><svg viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" stroke-linejoin="round"/></svg></div>
+              <div class="txn-body"><div class="t1">Advance repayment</div><div class="t2">Yesterday, 11:18 PM</div></div>
+              <div class="txn-amt">−₹507</div>
+            </div>
+            <div class="txn">
+              <div class="txn-icon" style="background:var(--surface-3);"><svg viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" stroke-linejoin="round"/></svg></div>
+              <div class="txn-body"><div class="t1">Advance repayment</div><div class="t2">3 days ago</div></div>
+              <div class="txn-amt">−₹507</div>
+            </div>
+          </div>
+          <button class="btn btn-ghost" style="margin-top:14px;" onclick="go('s-home')">Back</button>
+        </section>
+
+        <!-- SCREEN: refer -->
+        <section class="screen" id="s-refer" hidden>
+          <h1 style="font-size:1.2rem; margin-bottom:14px;">Invite &amp; earn</h1>
+          <div class="refer-card">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--accent-ink)" stroke-width="1.8" style="margin:0 auto;"><path d="M16 11a4 4 0 10-8 0M4 21v-1a6 6 0 016-6h4a6 6 0 016 6v1"/><circle cx="18" cy="6" r="2"/></svg>
+            <div style="font-weight:700; margin-top:8px;">You both get ₹50</div>
+            <div class="muted">when they complete their first advance</div>
+            <div class="refer-code" id="refer-code">ROZI-ARJUN82</div><br>
+            <button class="copy-btn" onclick="copyReferral()" id="copy-btn">Copy code</button>
+          </div>
+          <div class="stack" style="margin-top:16px;">
+            <div class="row"><span class="muted">Riders invited</span><span style="font-weight:700;">7</span></div>
+            <div class="row"><span class="muted">Completed first advance</span><span style="font-weight:700;">4</span></div>
+            <div class="row"><span class="muted">Earned so far</span><span style="font-weight:700; color:var(--teal);">₹200</span></div>
+          </div>
+          <p class="muted" style="margin-top:14px;">Works best shared in your rider WhatsApp group — most riders hear about Rozi from someone they already work alongside.</p>
+          <button class="btn btn-ghost" style="margin-top:4px;" onclick="go('s-home')">Back</button>
+        </section>
+
       </div>
       <div class="bottomnav">
         <button class="navbtn" data-nav="s-home" onclick="go('s-home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11l8-7 8 7v9a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1v-9z"/></svg>Home</button>
@@ -347,7 +500,100 @@ ul.tight li{margin-bottom:4px;}
       </div>
     </div>
   </div>
+
+  <div class="proto-side">
+    <div class="g"><div class="k">The evidence</div><div class="v">~1 in 3 riders who borrow miss a repayment</div></div>
+    <div class="g"><div class="k">The market</div><div class="v">~12M workers today &rarr; 23.5M by FY30</div></div>
+    <div class="g"><div class="k">Unit economics</div><div class="v">Rs.150 CAC &middot; ~4mo payback</div></div>
+    <button class="side-cta primary" onclick="showTab('how')">See how it works &rarr;</button>
+    <button class="side-cta" onclick="showTab('case')">Read the business case</button>
+    <button class="side-cta" onclick="showTab('faq')">Hard questions, answered</button>
+  </div>
 </div>
+
+<!-- ===================== HOW IT WORKS TAB ===================== -->
+<article class="case" id="tab-how" hidden>
+  <div class="case-head">
+    <div class="kicker">System design</div>
+    <h1>How it works, end to end</h1>
+    <p>Every box below is a real, named regulatory rail or partner — not a placeholder. This is the system a worker's tap on "Get advance" actually runs on.</p>
+  </div>
+
+  <div class="diagram-wrap">
+    <svg viewBox="0 0 860 352" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rozi system architecture: platforms feed the Account Aggregator, which feeds Rozi's engine, which connects to an NBFC partner, an insurer and a partner bank.">
+      <defs>
+        <marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--ink-muted)"/>
+        </marker>
+      </defs>
+
+      <!-- platform row -->
+      <g font-family="Inter, sans-serif">
+        <rect x="25" y="10" width="150" height="46" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+        <text x="100" y="38" text-anchor="middle" class="node-label" fill="var(--ink)">Swiggy</text>
+        <rect x="190" y="10" width="150" height="46" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+        <text x="265" y="38" text-anchor="middle" class="node-label" fill="var(--ink)">Zomato</text>
+        <rect x="355" y="10" width="150" height="46" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+        <text x="430" y="38" text-anchor="middle" class="node-label" fill="var(--ink)">Uber / Ola</text>
+        <rect x="520" y="10" width="150" height="46" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+        <text x="595" y="38" text-anchor="middle" class="node-label" fill="var(--ink)">Urban Company</text>
+        <rect x="685" y="10" width="150" height="46" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+        <text x="760" y="32" text-anchor="middle" class="node-label" fill="var(--ink)">Bank / UPI</text>
+        <text x="760" y="46" text-anchor="middle" class="node-sub" fill="var(--ink-muted)">settlement records</text>
+
+        <!-- converge lines to AA -->
+        <line x1="100" y1="56" x2="160" y2="94" stroke="var(--ink-muted)" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+        <line x1="265" y1="56" x2="295" y2="94" stroke="var(--ink-muted)" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+        <line x1="430" y1="56" x2="430" y2="94" stroke="var(--ink-muted)" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+        <line x1="595" y1="56" x2="565" y2="94" stroke="var(--ink-muted)" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+        <line x1="760" y1="56" x2="700" y2="94" stroke="var(--ink-muted)" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+        <text x="430" y="80" text-anchor="middle" class="arrow-label" fill="var(--ink-muted)">worker gives consent once</text>
+
+        <!-- Account Aggregator box -->
+        <rect x="130" y="96" width="600" height="52" rx="12" fill="var(--surface-3)" stroke="var(--border)"/>
+        <text x="430" y="118" text-anchor="middle" class="node-label" fill="var(--ink)">RBI Account Aggregator framework</text>
+        <text x="430" y="135" text-anchor="middle" class="node-sub" fill="var(--ink-muted)">consented · revocable · bank-verified, not platform-scraped</text>
+
+        <!-- arrow to Rozi -->
+        <line x1="430" y1="148" x2="430" y2="182" stroke="var(--ink-muted)" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+        <text x="460" y="168" text-anchor="start" class="arrow-label" fill="var(--ink-muted)">verified earnings</text>
+
+        <!-- Rozi engine -->
+        <rect x="280" y="184" width="300" height="56" rx="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/>
+        <text x="430" y="208" text-anchor="middle" class="node-label" fill="var(--accent-ink)">Rozi underwriting engine</text>
+        <text x="430" y="224" text-anchor="middle" class="node-sub" fill="var(--accent-ink)">Gig Score · advance limit · repayment schedule</text>
+
+        <!-- branch lines -->
+        <line x1="340" y1="240" x2="170" y2="268" stroke="var(--ink-muted)" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+        <line x1="430" y1="240" x2="430" y2="268" stroke="var(--ink-muted)" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+        <line x1="520" y1="240" x2="690" y2="268" stroke="var(--ink-muted)" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+        <text x="190" y="258" text-anchor="middle" class="arrow-label" fill="var(--ink-muted)">disbursal</text>
+        <text x="455" y="258" text-anchor="middle" class="arrow-label" fill="var(--ink-muted)">premium</text>
+        <text x="665" y="258" text-anchor="middle" class="arrow-label" fill="var(--ink-muted)">round-up</text>
+
+        <!-- bottom partner boxes -->
+        <rect x="20" y="270" width="260" height="58" rx="12" fill="var(--surface)" stroke="var(--border)"/>
+        <text x="150" y="294" text-anchor="middle" class="node-label" fill="var(--ink)">NBFC partner</text>
+        <text x="150" y="310" text-anchor="middle" class="node-sub" fill="var(--ink-muted)">Digital Lending Directions, 2025</text>
+
+        <rect x="300" y="270" width="260" height="58" rx="12" fill="var(--surface)" stroke="var(--border)"/>
+        <text x="430" y="294" text-anchor="middle" class="node-label" fill="var(--ink)">IRDAI-licensed insurer</text>
+        <text x="430" y="310" text-anchor="middle" class="node-sub" fill="var(--ink-muted)">Rozi as corporate agent</text>
+
+        <rect x="580" y="270" width="260" height="58" rx="12" fill="var(--surface)" stroke="var(--border)"/>
+        <text x="710" y="294" text-anchor="middle" class="node-label" fill="var(--ink)">Partner bank</text>
+        <text x="710" y="310" text-anchor="middle" class="node-sub" fill="var(--ink-muted)">savings pot · 3.5% p.a.</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="legend-grid">
+    <div class="legend-item"><div class="lt">Why Account Aggregator, not platform scraping</div><div class="ld">It's the only RBI-licensed way to pull bank-verified earnings across apps a worker doesn't individually control — and it's revocable by the worker at any time.</div></div>
+    <div class="legend-item"><div class="lt">Why an NBFC partner, not a Rozi-owned licence</div><div class="ld">An NBFC licence needs 12–18 months and locked-up capital. Partnering lets the underwriting model get tested fast; owning the licence is a later-phase decision.</div></div>
+    <div class="legend-item"><div class="lt">Why a separate insurer, not Rozi underwriting risk</div><div class="ld">IRDAI requires a licensed underwriter for insurance; Rozi distributes as a corporate agent and earns commission, not underwriting margin.</div></div>
+    <div class="legend-item"><div class="lt">What never touches a platform's API</div><div class="ld">Nothing in this system depends on Swiggy/Uber granting data access — the Account Aggregator rail means no single platform can cut Rozi off.</div></div>
+  </div>
+</article>
 
 <!-- ===================== BUSINESS CASE TAB ===================== -->
 <article class="case" id="tab-case" hidden>
@@ -401,19 +647,70 @@ ul.tight li{margin-bottom:4px;}
       <tr><td>Platform-native advances</td><td>Zero onboarding friction, instant</td><td>Siloed to one app; most riders work 2–3 platforms and the advance doesn't travel with them</td></tr>
       <tr><td>Moneylenders / chit funds</td><td>Fastest, no paperwork</td><td>Predatory rates, zero data trail, no consumer protection</td></tr>
     </table></div>
+    <div class="quad-wrap">
+      <svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Competitive positioning: underwriting signal versus platform reach. Rozi sits alone in the top-right quadrant: earnings-based underwriting, works across every platform.">
+        <line x1="60" y1="40" x2="60" y2="370" stroke="var(--border)" stroke-width="1.4"/>
+        <line x1="60" y1="370" x2="600" y2="370" stroke="var(--border)" stroke-width="1.4"/>
+        <line x1="330" y1="40" x2="330" y2="370" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+        <line x1="60" y1="205" x2="600" y2="205" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+
+        <text x="330" y="405" text-anchor="middle" class="arrow-label" fill="var(--ink-muted)">UNDERWRITING SIGNAL: bureau / payroll &#8594; real earnings data</text>
+        <text x="20" y="205" text-anchor="middle" class="arrow-label" fill="var(--ink-muted)" transform="rotate(-90 20 205)">REACH: one platform &#8594; every platform</text>
+
+        <circle cx="546" cy="80" r="9" fill="var(--accent)"/>
+        <text x="546" y="62" text-anchor="middle" class="node-label" fill="var(--accent-ink)">Rozi</text>
+        <text x="546" y="100" text-anchor="middle" class="node-sub" fill="var(--ink-muted)">alone in this quadrant</text>
+
+        <circle cx="168" cy="123" r="7" fill="var(--ink-muted)"/>
+        <text x="168" y="106" text-anchor="middle" class="node-sub" fill="var(--ink-muted)">KreditBee, EarlySalary,</text>
+        <text x="168" y="118" text-anchor="middle" class="node-sub" fill="var(--ink-muted)">CASHe</text>
+
+        <circle cx="141" cy="304" r="7" fill="var(--ink-muted)"/>
+        <text x="141" y="325" text-anchor="middle" class="node-sub" fill="var(--ink-muted)">Refyne, Jify,</text>
+        <text x="141" y="337" text-anchor="middle" class="node-sub" fill="var(--ink-muted)">PayMe</text>
+
+        <circle cx="411" cy="321" r="7" fill="var(--ink-muted)"/>
+        <text x="411" y="342" text-anchor="middle" class="node-sub" fill="var(--ink-muted)">Platform-native</text>
+        <text x="411" y="354" text-anchor="middle" class="node-sub" fill="var(--ink-muted)">advances</text>
+
+        <circle cx="103" cy="337" r="6" fill="var(--ink-muted)" opacity=".7"/>
+        <text x="103" y="358" text-anchor="middle" class="node-sub" fill="var(--ink-muted)">Moneylenders</text>
+      </svg>
+    </div>
     <p><b>Differentiation:</b> Rozi is platform-agnostic — it aggregates earnings across every app a worker uses via Account Aggregator consent, so the Gig Score and advance limit follow the person, not the platform. Underwriting on transaction-level earnings is a better risk signal than a thin-file bureau score <span class="tag tag-assume">assumption</span>, and repayment is pro-rata and automatic from the next verified payout rather than a lump sum.</p>
     <div class="bottomline"><b>Bottom line:</b> every direct competitor is excluded from gig workers by its own underwriting model (payroll or bureau score) — this isn't a feature gap Refyne could close with a sprint, it's a structural one.</div>
   </section>
 
   <section class="sec">
     <div class="num">04</div><h2>Revenue roadmap</h2>
-    <ul class="tight">
-      <li><b>Now:</b> flat per-advance fee (₹15–22), Refyne-style — transparent, scales with usage not balance.</li>
-      <li><b>Now:</b> micro-insurance commission, 10–15% of premium, sold at the point of advance.</li>
-      <li><b>Phase 2:</b> ₹49/month subscription for faster advances, higher limits.</li>
-      <li><b>Phase 3:</b> B2B2C — charge platforms a per-active-worker fee to white-label Rozi as their financial-wellness layer, offsetting their own support and churn costs.</li>
-    </ul>
+    <div class="timeline">
+      <div class="tl-step"><div class="tl-line"></div><div class="tl-dot"></div><div class="tlt">Phase 1 &middot; 0&ndash;12mo</div><div class="tld">Flat advance fee (₹15&ndash;22) + micro-insurance commission. Bengaluru + 1 metro; Swiggy + Uber only.</div></div>
+      <div class="tl-step"><div class="tl-line"></div><div class="tl-dot"></div><div class="tlt">Phase 2 &middot; 12&ndash;24mo</div><div class="tld">Add auto-save, ₹49/mo subscription for faster advances. Expand to 6 metros, 5 platforms.</div></div>
+      <div class="tl-step"><div class="tl-dot"></div><div class="tlt">Phase 3 &middot; 24&ndash;36mo</div><div class="tld">B2B2C platform partnerships, tier-2 cities, evaluate an owned NBFC licence at scale.</div></div>
+    </div>
     <p><b>Unit economics</b> <span class="tag tag-assume">assumption</span> — all modelled, year-2 steady state: CAC ₹150 (field + referral led), ARPU ₹1,500/yr, gross margin ~55% after credit-loss provisioning, payback ~4 months. Flat fees (not interest) cap downside if a user over-borrows, and keep Rozi's cost transparently below the 30%+ APR of loan-app alternatives.</p>
+
+    <div class="calc">
+      <div class="calc-row">
+        <div class="calc-label"><span>Monthly active users</span><span id="calc-mau-v">1,00,000</span></div>
+        <input type="range" id="calc-mau" min="10000" max="500000" step="10000" value="100000" oninput="calcUpdate()">
+      </div>
+      <div class="calc-row">
+        <div class="calc-label"><span>ARPU (₹/year)</span><span id="calc-arpu-v">₹1,500</span></div>
+        <input type="range" id="calc-arpu" min="500" max="3000" step="50" value="1500" oninput="calcUpdate()">
+      </div>
+      <div class="calc-row">
+        <div class="calc-label"><span>CAC (₹/user)</span><span id="calc-cac-v">₹150</span></div>
+        <input type="range" id="calc-cac" min="50" max="300" step="10" value="150" oninput="calcUpdate()">
+      </div>
+      <div class="calc-out">
+        <div class="o"><div class="k">Monthly revenue</div><div class="v" id="calc-mrev">—</div></div>
+        <div class="o"><div class="k">Annual run-rate</div><div class="v" id="calc-arr">—</div></div>
+        <div class="o"><div class="k">CAC payback</div><div class="v" id="calc-payback">—</div></div>
+      </div>
+      <p class="muted" style="margin-top:10px; margin-bottom:0; font-size:.74rem;">Drag the sliders — this is the same model behind the SOM estimate in section 02, left open here for you to stress-test.</p>
+    </div>
+
     <div class="bottomline"><b>Bottom line:</b> fee income alone pays back CAC in ~4 months at modelled volumes — insurance and the B2B2C layer are upside on top of an already-viable core loop, not required to make the unit economics work.</div>
   </section>
 
@@ -491,13 +788,41 @@ ul.tight li{margin-bottom:4px;}
 
 <script>
 function showTab(t){
-  ['proto','case','faq'].forEach(name => {
+  ['proto','how','case','faq'].forEach(name => {
     document.getElementById('tab-' + name).hidden = (t !== name);
     document.getElementById('tabbtn-' + name).setAttribute('aria-selected', t === name);
   });
   window.scrollTo(0,0);
 }
+
+/* ---- theme toggle: cycles system -> light -> dark -> system ---- */
+const SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+const MOON = '<path d="M20 14.5A8 8 0 1110 3a6.5 6.5 0 0010 11.5z"/>';
+const AUTO = '<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 000 18z" fill="currentColor" stroke="none"/>';
+function applyTheme(mode){
+  const root = document.documentElement;
+  if(mode === 'light'){ root.setAttribute('data-theme','light'); }
+  else if(mode === 'dark'){ root.setAttribute('data-theme','dark'); }
+  else { root.removeAttribute('data-theme'); }
+  document.getElementById('theme-icon').innerHTML = mode === 'light' ? SUN : mode === 'dark' ? MOON : AUTO;
+  document.getElementById('theme-btn').title = 'Theme: ' + (mode === 'light' ? 'light' : mode === 'dark' ? 'dark' : 'auto (system)');
+}
+function cycleTheme(){
+  const attr = document.documentElement.getAttribute('data-theme');
+  const cur = (attr === 'light' || attr === 'dark') ? attr : 'auto';
+  const next = cur === 'auto' ? 'light' : cur === 'light' ? 'dark' : 'auto';
+  try{ localStorage.setItem('rozi-theme', next); }catch(e){}
+  applyTheme(next);
+}
+(function initTheme(){
+  let stored = 'auto';
+  try{ stored = localStorage.getItem('rozi-theme') || 'auto'; }catch(e){}
+  applyTheme(stored);
+})();
+
+/* ---- screen navigation ---- */
 let current = 's-onboard';
+const seen = {};
 function go(id){
   document.getElementById(current).hidden = true;
   document.getElementById(id).hidden = false;
@@ -505,7 +830,51 @@ function go(id){
   document.querySelectorAll('.navbtn').forEach(b => b.classList.toggle('active', b.dataset.nav === id));
   const area = document.getElementById(id).closest('.screen');
   if(area) area.scrollTop = 0;
+  if(!seen[id]){
+    seen[id] = true;
+    if(id === 's-home') animateHome();
+    if(id === 's-score') animateScore();
+    if(id === 's-save') animateSave();
+  }
 }
+
+/* ---- count-up animation helper ---- */
+function animateNumber(el, to, opts){
+  opts = opts || {};
+  const dur = opts.duration || 900;
+  const prefix = opts.prefix || '₹';
+  const start = performance.now();
+  function frame(now){
+    const t = Math.min(1, (now - start) / dur);
+    const eased = 1 - Math.pow(1 - t, 3);
+    const val = Math.round(to * eased);
+    el.textContent = prefix + val.toLocaleString('en-IN');
+    if(t < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+function animateHome(){
+  animateNumber(document.getElementById('home-earnings'), 5480);
+  animateNumber(document.getElementById('home-advance'), 2800);
+}
+function animateSave(){
+  animateNumber(document.getElementById('save-pot'), 1260);
+  animateNumber(document.getElementById('save-proj'), 2040);
+}
+function animateScore(){
+  const circ = 301.6, target = 72;
+  const ring = document.getElementById('score-ring');
+  const numEl = document.getElementById('score-num');
+  requestAnimationFrame(() => { ring.style.strokeDashoffset = circ - (circ * target / 100); });
+  const start = performance.now(), dur = 1000;
+  function frame(now){
+    const t = Math.min(1, (now - start) / dur);
+    numEl.textContent = Math.round(target * (1 - Math.pow(1 - t, 3)));
+    if(t < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
 function advUpdate(){
   const v = parseInt(document.getElementById('adv-slider').value, 10);
   const fee = Math.round(v * 0.015) + 5;
@@ -522,4 +891,37 @@ function toggleSave(){
   document.getElementById('save-track').style.background = on ? 'var(--accent)' : 'var(--border)';
   document.getElementById('save-knob').style.left = on ? '20px' : '2px';
 }
+function copyReferral(){
+  const code = document.getElementById('refer-code').textContent;
+  const btn = document.getElementById('copy-btn');
+  function done(){ btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = 'Copy code', 1400); }
+  try{
+    navigator.clipboard.writeText(code).then(done).catch(() => fallbackCopy(code, done));
+  }catch(e){ fallbackCopy(code, done); }
+}
+function fallbackCopy(text, cb){
+  const range = document.createRange();
+  const el = document.getElementById('refer-code');
+  range.selectNode(el);
+  const sel = window.getSelection();
+  sel.removeAllRanges(); sel.addRange(range);
+  cb();
+}
+
+/* ---- unit economics calculator ---- */
+function calcUpdate(){
+  const mau = parseInt(document.getElementById('calc-mau').value, 10);
+  const arpu = parseInt(document.getElementById('calc-arpu').value, 10);
+  const cac = parseInt(document.getElementById('calc-cac').value, 10);
+  document.getElementById('calc-mau-v').textContent = mau.toLocaleString('en-IN');
+  document.getElementById('calc-arpu-v').textContent = '₹' + arpu.toLocaleString('en-IN');
+  document.getElementById('calc-cac-v').textContent = '₹' + cac.toLocaleString('en-IN');
+  const mrev = mau * arpu / 12;
+  const arr = mau * arpu;
+  const payback = cac / (arpu / 12);
+  document.getElementById('calc-mrev').textContent = '₹' + (mrev / 1e7).toFixed(2) + ' Cr';
+  document.getElementById('calc-arr').textContent = '₹' + (arr / 1e7).toFixed(1) + ' Cr';
+  document.getElementById('calc-payback').textContent = payback.toFixed(1) + ' mo';
+}
+calcUpdate();
 </script>

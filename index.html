@@ -253,6 +253,20 @@ ul.tight li{margin-bottom:4px;}
 .legend-item .lt{font-size:.78rem; font-weight:700; margin-bottom:3px;}
 .legend-item .ld{font-size:.76rem; color:var(--ink-muted); line-height:1.5;}
 
+/* ---- interactive diagram ---- */
+.dnode{cursor:pointer;}
+.dnode rect{transition:fill .25s ease, stroke .25s ease, stroke-width .25s ease;}
+.dnode:hover rect{stroke:var(--accent);}
+.dnode.active rect{fill:var(--accent-soft); stroke:var(--accent); stroke-width:2.4;}
+.dnode.active text{fill:var(--accent-ink) !important;}
+.flow-line{stroke-dasharray:6 5; animation:flowdash 1.6s linear infinite; transition:stroke .2s ease, stroke-width .2s ease;}
+.flow-line.active{stroke:var(--accent); stroke-width:2.6; animation-duration:.55s;}
+@keyframes flowdash{to{stroke-dashoffset:-22;}}
+@media (prefers-reduced-motion: reduce){ .flow-line{animation:none;} }
+.diagram-caption{margin-top:12px; padding-top:10px; border-top:1px dashed var(--border); font-size:.84rem; font-weight:600; color:var(--ink-muted); min-height:20px; text-align:center; transition:color .2s ease;}
+.run-flow-btn{appearance:none; background:var(--accent); color:#2A1403; border:none; border-radius:999px; padding:7px 15px; font-weight:700; font-size:.74rem; cursor:pointer; font-family:inherit; white-space:nowrap;}
+.run-flow-btn:active{transform:scale(.96);}
+
 /* ---- quadrant chart ---- */
 .quad-wrap{background:var(--surface-2); border:1px solid var(--border); border-radius:16px; padding:14px; margin:12px 0;}
 .quad-wrap svg{width:100%; height:auto; display:block;}
@@ -586,75 +600,102 @@ ul.tight li{margin-bottom:4px;}
   <div class="case-head">
     <div class="kicker">System design</div>
     <h1>How it works, end to end</h1>
-    <p>Every box is real — tap a question below for why.</p>
+    <div class="row" style="margin-top:8px; flex-wrap:wrap; gap:10px;">
+      <p style="margin:0;">Tap any box — or watch it run.</p>
+      <button class="run-flow-btn" onclick="runFlow()">&#9654; Run the flow</button>
+    </div>
   </div>
 
   <div class="diagram-wrap">
-    <svg viewBox="0 0 860 352" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rozi system architecture: platforms feed the Account Aggregator, which feeds Rozi's engine, which connects to an NBFC partner, an insurer and a partner bank.">
+    <svg viewBox="0 0 860 352" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rozi system architecture: platforms feed the Account Aggregator, which feeds Rozi's engine, which connects to an NBFC partner, an insurer and a partner bank. Tap a box to see what it does.">
       <defs>
         <marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
           <path d="M0,0 L10,5 L0,10 z" fill="var(--ink-muted)"/>
+        </marker>
+        <marker id="arrowhead-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/>
         </marker>
       </defs>
 
       <!-- platform row -->
       <g font-family="Inter, sans-serif">
-        <rect x="25" y="10" width="150" height="46" rx="10" fill="var(--surface)" stroke="var(--border)"/>
-        <text x="100" y="38" text-anchor="middle" class="node-label" fill="var(--ink)">Swiggy</text>
-        <rect x="190" y="10" width="150" height="46" rx="10" fill="var(--surface)" stroke="var(--border)"/>
-        <text x="265" y="38" text-anchor="middle" class="node-label" fill="var(--ink)">Zomato</text>
-        <rect x="355" y="10" width="150" height="46" rx="10" fill="var(--surface)" stroke="var(--border)"/>
-        <text x="430" y="38" text-anchor="middle" class="node-label" fill="var(--ink)">Uber / Ola</text>
-        <rect x="520" y="10" width="150" height="46" rx="10" fill="var(--surface)" stroke="var(--border)"/>
-        <text x="595" y="38" text-anchor="middle" class="node-label" fill="var(--ink)">Urban Company</text>
-        <rect x="685" y="10" width="150" height="46" rx="10" fill="var(--surface)" stroke="var(--border)"/>
-        <text x="760" y="32" text-anchor="middle" class="node-label" fill="var(--ink)">Bank / UPI</text>
-        <text x="760" y="46" text-anchor="middle" class="node-sub" fill="var(--ink-muted)">settlement records</text>
+        <g class="dnode" data-id="swiggy" onclick="selectNode('swiggy')">
+          <rect x="25" y="10" width="150" height="46" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="100" y="38" text-anchor="middle" class="node-label" fill="var(--ink)">Swiggy</text>
+        </g>
+        <g class="dnode" data-id="zomato" onclick="selectNode('zomato')">
+          <rect x="190" y="10" width="150" height="46" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="265" y="38" text-anchor="middle" class="node-label" fill="var(--ink)">Zomato</text>
+        </g>
+        <g class="dnode" data-id="uberola" onclick="selectNode('uberola')">
+          <rect x="355" y="10" width="150" height="46" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="430" y="38" text-anchor="middle" class="node-label" fill="var(--ink)">Uber / Ola</text>
+        </g>
+        <g class="dnode" data-id="urbanco" onclick="selectNode('urbanco')">
+          <rect x="520" y="10" width="150" height="46" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="595" y="38" text-anchor="middle" class="node-label" fill="var(--ink)">Urban Company</text>
+        </g>
+        <g class="dnode" data-id="bankupi" onclick="selectNode('bankupi')">
+          <rect x="685" y="10" width="150" height="46" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="760" y="32" text-anchor="middle" class="node-label" fill="var(--ink)">Bank / UPI</text>
+          <text x="760" y="46" text-anchor="middle" class="node-sub" fill="var(--ink-muted)">settlement records</text>
+        </g>
 
         <!-- converge lines to AA -->
-        <line x1="100" y1="56" x2="160" y2="94" stroke="var(--ink-muted)" stroke-width="1.6" marker-end="url(#arrowhead)"/>
-        <line x1="265" y1="56" x2="295" y2="94" stroke="var(--ink-muted)" stroke-width="1.6" marker-end="url(#arrowhead)"/>
-        <line x1="430" y1="56" x2="430" y2="94" stroke="var(--ink-muted)" stroke-width="1.6" marker-end="url(#arrowhead)"/>
-        <line x1="595" y1="56" x2="565" y2="94" stroke="var(--ink-muted)" stroke-width="1.6" marker-end="url(#arrowhead)"/>
-        <line x1="760" y1="56" x2="700" y2="94" stroke="var(--ink-muted)" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+        <line class="flow-line" data-pair="swiggy-aa" x1="100" y1="56" x2="160" y2="94" stroke="var(--ink-muted)" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+        <line class="flow-line" data-pair="zomato-aa" x1="265" y1="56" x2="295" y2="94" stroke="var(--ink-muted)" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+        <line class="flow-line" data-pair="uberola-aa" x1="430" y1="56" x2="430" y2="94" stroke="var(--ink-muted)" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+        <line class="flow-line" data-pair="urbanco-aa" x1="595" y1="56" x2="565" y2="94" stroke="var(--ink-muted)" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+        <line class="flow-line" data-pair="bankupi-aa" x1="760" y1="56" x2="700" y2="94" stroke="var(--ink-muted)" stroke-width="1.6" marker-end="url(#arrowhead)"/>
         <text x="430" y="80" text-anchor="middle" class="arrow-label" fill="var(--ink-muted)">worker gives consent once</text>
 
         <!-- Account Aggregator box -->
-        <rect x="130" y="96" width="600" height="52" rx="12" fill="var(--surface-3)" stroke="var(--border)"/>
-        <text x="430" y="118" text-anchor="middle" class="node-label" fill="var(--ink)">RBI Account Aggregator framework</text>
-        <text x="430" y="135" text-anchor="middle" class="node-sub" fill="var(--ink-muted)">consented · revocable · bank-verified, not platform-scraped</text>
+        <g class="dnode" data-id="aa" onclick="selectNode('aa')">
+          <rect x="130" y="96" width="600" height="52" rx="12" fill="var(--surface-3)" stroke="var(--border)"/>
+          <text x="430" y="118" text-anchor="middle" class="node-label" fill="var(--ink)">RBI Account Aggregator framework</text>
+          <text x="430" y="135" text-anchor="middle" class="node-sub" fill="var(--ink-muted)">consented · revocable · bank-verified, not platform-scraped</text>
+        </g>
 
         <!-- arrow to Rozi -->
-        <line x1="430" y1="148" x2="430" y2="182" stroke="var(--ink-muted)" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+        <line class="flow-line" data-pair="aa-engine" x1="430" y1="148" x2="430" y2="182" stroke="var(--ink-muted)" stroke-width="1.6" marker-end="url(#arrowhead)"/>
         <text x="460" y="168" text-anchor="start" class="arrow-label" fill="var(--ink-muted)">verified earnings</text>
 
         <!-- Rozi engine -->
-        <rect x="280" y="184" width="300" height="56" rx="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/>
-        <text x="430" y="208" text-anchor="middle" class="node-label" fill="var(--accent-ink)">Rozi underwriting engine</text>
-        <text x="430" y="224" text-anchor="middle" class="node-sub" fill="var(--accent-ink)">Gig Score · advance limit · repayment schedule</text>
+        <g class="dnode" data-id="engine" onclick="selectNode('engine')">
+          <rect x="280" y="184" width="300" height="56" rx="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/>
+          <text x="430" y="208" text-anchor="middle" class="node-label" fill="var(--accent-ink)">Rozi underwriting engine</text>
+          <text x="430" y="224" text-anchor="middle" class="node-sub" fill="var(--accent-ink)">Gig Score · advance limit · repayment schedule</text>
+        </g>
 
         <!-- branch lines -->
-        <line x1="340" y1="240" x2="170" y2="268" stroke="var(--ink-muted)" stroke-width="1.6" marker-end="url(#arrowhead)"/>
-        <line x1="430" y1="240" x2="430" y2="268" stroke="var(--ink-muted)" stroke-width="1.6" marker-end="url(#arrowhead)"/>
-        <line x1="520" y1="240" x2="690" y2="268" stroke="var(--ink-muted)" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+        <line class="flow-line" data-pair="engine-nbfc" x1="340" y1="240" x2="170" y2="268" stroke="var(--ink-muted)" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+        <line class="flow-line" data-pair="engine-insurer" x1="430" y1="240" x2="430" y2="268" stroke="var(--ink-muted)" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+        <line class="flow-line" data-pair="engine-bank" x1="520" y1="240" x2="690" y2="268" stroke="var(--ink-muted)" stroke-width="1.6" marker-end="url(#arrowhead)"/>
         <text x="190" y="258" text-anchor="middle" class="arrow-label" fill="var(--ink-muted)">disbursal</text>
         <text x="455" y="258" text-anchor="middle" class="arrow-label" fill="var(--ink-muted)">premium</text>
         <text x="665" y="258" text-anchor="middle" class="arrow-label" fill="var(--ink-muted)">round-up</text>
 
         <!-- bottom partner boxes -->
-        <rect x="20" y="270" width="260" height="58" rx="12" fill="var(--surface)" stroke="var(--border)"/>
-        <text x="150" y="294" text-anchor="middle" class="node-label" fill="var(--ink)">NBFC partner</text>
-        <text x="150" y="310" text-anchor="middle" class="node-sub" fill="var(--ink-muted)">Digital Lending Directions, 2025</text>
+        <g class="dnode" data-id="nbfc" onclick="selectNode('nbfc')">
+          <rect x="20" y="270" width="260" height="58" rx="12" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="150" y="294" text-anchor="middle" class="node-label" fill="var(--ink)">NBFC partner</text>
+          <text x="150" y="310" text-anchor="middle" class="node-sub" fill="var(--ink-muted)">Digital Lending Directions, 2025</text>
+        </g>
 
-        <rect x="300" y="270" width="260" height="58" rx="12" fill="var(--surface)" stroke="var(--border)"/>
-        <text x="430" y="294" text-anchor="middle" class="node-label" fill="var(--ink)">IRDAI-licensed insurer</text>
-        <text x="430" y="310" text-anchor="middle" class="node-sub" fill="var(--ink-muted)">Rozi as corporate agent</text>
+        <g class="dnode" data-id="insurer" onclick="selectNode('insurer')">
+          <rect x="300" y="270" width="260" height="58" rx="12" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="430" y="294" text-anchor="middle" class="node-label" fill="var(--ink)">IRDAI-licensed insurer</text>
+          <text x="430" y="310" text-anchor="middle" class="node-sub" fill="var(--ink-muted)">Rozi as corporate agent</text>
+        </g>
 
-        <rect x="580" y="270" width="260" height="58" rx="12" fill="var(--surface)" stroke="var(--border)"/>
-        <text x="710" y="294" text-anchor="middle" class="node-label" fill="var(--ink)">Partner bank</text>
-        <text x="710" y="310" text-anchor="middle" class="node-sub" fill="var(--ink-muted)">savings pot · 3.5% p.a.</text>
+        <g class="dnode" data-id="bank" onclick="selectNode('bank')">
+          <rect x="580" y="270" width="260" height="58" rx="12" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="710" y="294" text-anchor="middle" class="node-label" fill="var(--ink)">Partner bank</text>
+          <text x="710" y="310" text-anchor="middle" class="node-sub" fill="var(--ink-muted)">savings pot · 3.5% p.a.</text>
+        </g>
       </g>
     </svg>
+    <div class="diagram-caption" id="diagram-caption">Tap any box above to see what it does.</div>
   </div>
 
   <div class="legend-grid">
@@ -1081,6 +1122,65 @@ function toggleDetail(id, btn){
 }
 function toggleQ(card){
   card.classList.toggle('open');
+}
+
+/* ---- interactive system diagram ---- */
+const DIAG_CAPTIONS = {
+  swiggy: "Earnings happen here — Rozi never touches the app directly.",
+  zomato: "Earnings happen here — Rozi never touches the app directly.",
+  uberola: "Earnings happen here — Rozi never touches the app directly.",
+  urbanco: "Earnings happen here — Rozi never touches the app directly.",
+  bankupi: "The source of truth: settlement records Rozi reads from, with consent.",
+  aa: "The only data layer Rozi is allowed to use — consented, revocable, bank-verified.",
+  engine: "Turns verified earnings into a Gig Score, an advance limit and a repayment plan.",
+  nbfc: "Actually lends the money — regulated under RBI's 2025 Digital Lending Directions.",
+  insurer: "Underwrites the accident/health cover — Rozi just distributes it.",
+  bank: "Holds the savings pot. 3.5% p.a., no lock-in."
+};
+const DIAG_LINKS = {
+  swiggy:['swiggy-aa'], zomato:['zomato-aa'], uberola:['uberola-aa'], urbanco:['urbanco-aa'], bankupi:['bankupi-aa'],
+  aa:['swiggy-aa','zomato-aa','uberola-aa','urbanco-aa','bankupi-aa','aa-engine'],
+  engine:['aa-engine','engine-nbfc','engine-insurer','engine-bank'],
+  nbfc:['engine-nbfc'], insurer:['engine-insurer'], bank:['engine-bank']
+};
+function clearDiagram(){
+  document.querySelectorAll('.dnode.active').forEach(n => n.classList.remove('active'));
+  document.querySelectorAll('.flow-line.active').forEach(l => { l.classList.remove('active'); l.setAttribute('marker-end', 'url(#arrowhead)'); });
+}
+function activateLines(pairs){
+  pairs.forEach(pair => document.querySelectorAll('.flow-line[data-pair="'+pair+'"]').forEach(l => {
+    l.classList.add('active'); l.setAttribute('marker-end', 'url(#arrowhead-active)');
+  }));
+}
+function selectNode(id){
+  clearTimeout(window._flowTimer);
+  clearDiagram();
+  document.querySelectorAll('.dnode[data-id="'+id+'"]').forEach(n => n.classList.add('active'));
+  activateLines(DIAG_LINKS[id] || []);
+  const cap = document.getElementById('diagram-caption');
+  if(cap) cap.textContent = DIAG_CAPTIONS[id] || '';
+}
+function runFlow(){
+  clearTimeout(window._flowTimer);
+  const steps = [
+    {nodes:['swiggy','zomato','uberola','urbanco','bankupi'], lines:['swiggy-aa','zomato-aa','uberola-aa','urbanco-aa','bankupi-aa'], cap:"Every platform's earnings — pulled with consent, never scraped."},
+    {nodes:['aa'], lines:DIAG_LINKS.aa, cap:DIAG_CAPTIONS.aa},
+    {nodes:['engine'], lines:DIAG_LINKS.engine, cap:DIAG_CAPTIONS.engine},
+    {nodes:['nbfc','insurer','bank'], lines:['engine-nbfc','engine-insurer','engine-bank'], cap:"Three regulated partners — lending, insurance, savings — each doing only what it's licensed for."}
+  ];
+  const cap = document.getElementById('diagram-caption');
+  let i = 0;
+  function step(){
+    clearDiagram();
+    const s = steps[i];
+    s.nodes.forEach(id => document.querySelectorAll('.dnode[data-id="'+id+'"]').forEach(n => n.classList.add('active')));
+    activateLines(s.lines);
+    if(cap) cap.textContent = s.cap;
+    i++;
+    if(i < steps.length){ window._flowTimer = setTimeout(step, 1150); }
+    else{ window._flowTimer = setTimeout(() => { clearDiagram(); if(cap) cap.textContent = 'Tap any box above to see what it does.'; }, 1500); }
+  }
+  step();
 }
 
 /* ---- unit economics calculator ---- */

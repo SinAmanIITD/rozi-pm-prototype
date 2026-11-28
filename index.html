@@ -548,7 +548,7 @@ ul.tight li{margin-bottom:4px;}
   <div class="case-head">
     <div class="kicker">System design</div>
     <h1>How it works, end to end</h1>
-    <p>Every box below is a real, named regulatory rail or partner — not a placeholder. This is the system a worker's tap on "Get advance" actually runs on.</p>
+    <p>Every box is real — tap a question below for why.</p>
   </div>
 
   <div class="diagram-wrap">
@@ -620,10 +620,22 @@ ul.tight li{margin-bottom:4px;}
   </div>
 
   <div class="legend-grid">
-    <div class="legend-item"><div class="lt">Why Account Aggregator, not platform scraping</div><div class="ld">It's the only RBI-licensed way to pull bank-verified earnings across apps a worker doesn't individually control — and it's revocable by the worker at any time.</div></div>
-    <div class="legend-item"><div class="lt">Why an NBFC partner, not a Rozi-owned licence</div><div class="ld">An NBFC licence needs 12–18 months and locked-up capital. Partnering lets the underwriting model get tested fast; owning the licence is a later-phase decision.</div></div>
-    <div class="legend-item"><div class="lt">Why a separate insurer, not Rozi underwriting risk</div><div class="ld">IRDAI requires a licensed underwriter for insurance; Rozi distributes as a corporate agent and earns commission, not underwriting margin.</div></div>
-    <div class="legend-item"><div class="lt">What never touches a platform's API</div><div class="ld">Nothing in this system depends on Swiggy/Uber granting data access — the Account Aggregator rail means no single platform can cut Rozi off.</div></div>
+    <div class="qcard" onclick="toggleQ(this)">
+      <div class="qhead"><h2>Why Account Aggregator, not scraping?</h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="qbody"><div class="qbody-inner"><p>Only RBI-licensed way to pull bank-verified earnings across apps — revocable by the worker anytime.</p></div></div>
+    </div>
+    <div class="qcard" onclick="toggleQ(this)">
+      <div class="qhead"><h2>Why an NBFC partner, not our own licence?</h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="qbody"><div class="qbody-inner"><p>A licence needs 12&ndash;18 months and locked-up capital. Partnering tests the model fast; owning it is later.</p></div></div>
+    </div>
+    <div class="qcard" onclick="toggleQ(this)">
+      <div class="qhead"><h2>Why a separate insurer?</h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="qbody"><div class="qbody-inner"><p>IRDAI requires a licensed underwriter. Rozi distributes and earns commission, not underwriting risk.</p></div></div>
+    </div>
+    <div class="qcard" onclick="toggleQ(this)">
+      <div class="qhead"><h2>What can't a platform cut off?</h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="qbody"><div class="qbody-inner"><p>Nothing here needs Swiggy/Uber's permission — the Account Aggregator rail works regardless.</p></div></div>
+    </div>
   </div>
 </article>
 
